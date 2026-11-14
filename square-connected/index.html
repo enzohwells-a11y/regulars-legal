@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Square — Regulars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0C;
+    --surface: #1A1A1D;
+    --accent: #008981;
+    --accent-bright: #26D6B0;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A6;
+    --border: rgba(255,255,255,0.12);
+    --bad: #FF453A;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(120% 80% at 50% 0%, #0E2B2A 0%, #0A0A0C 55%);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 28px 32px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .badge {
+    width: 84px; height: 84px; margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(38,214,176,0.5);
+    animation: pop .5s cubic-bezier(.2,1.4,.4,1) both, pulse 2s ease-out .5s 2;
+  }
+  .badge.bad { background: #3A1F1D; box-shadow: none; animation: pop .4s ease-out both; }
+  .badge svg { width: 42px; height: 42px; }
+  h1 { font-size: 26px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.3px; }
+  p { margin: 0 0 26px; color: var(--text-secondary); font-size: 16px; line-height: 1.5; }
+  .btn {
+    display: block; width: 100%;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #008981, #00A89E);
+    color: #fff; font-weight: 700; font-size: 17px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,137,129,0.35);
+  }
+  .btn:active { transform: scale(0.98); }
+  .hint { margin-top: 18px; font-size: 13px; color: var(--text-secondary); }
+  @keyframes pop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(38,214,176,.5); } 100% { box-shadow: 0 0 0 28px rgba(38,214,176,0); } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="badge" id="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" id="icon"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </div>
+  <h1 id="title">Square is connected</h1>
+  <p id="body">Head back to Regulars to see your sales.</p>
+  <a class="btn" id="open" href="au.com.regularsapp.app://square-connected">Return to Regulars</a>
+  <div class="hint" id="hint">If nothing happens, switch back to the Regulars app yourself.</div>
+</main>
+<script>
+  // The app's Square card refreshes itself when you come back to it.
+  var APP_LINK = 'au.com.regularsapp.app://square-connected';
+  var status = new URLSearchParams(location.search).get('square');
+  if (status === 'failed') {
+    document.getElementById('badge').className = 'badge bad';
+    document.getElementById('icon').innerHTML = '<path d="M6 6l12 12M18 6L6 18"/>';
+    document.getElementById('icon').setAttribute('stroke', '#FF453A');
+    document.getElementById('title').textContent = "Square wasn't connected";
+    document.getElementById('body').textContent = 'Nothing was changed. Head back to Regulars and try again.';
+  } else {
+    // Try to jump straight back once; the button is there if the browser asks first or blocks it.
+    setTimeout(function () { location.href = APP_LINK; }, 900);
+  }
+</script>
+</body>
+</html>
