@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,20 +45,27 @@
     font-size: 13px;
     color: var(--text-secondary);
   }
+  h3 { font-size: 16px; font-weight: 700; margin: 24px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); color: #E4E4E7; }
+  th { color: var(--text-primary); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-secondary); }
+  footer a { margin-right: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: 14 December 2026</div>
+  <div class="updated">Last updated: 17 December 2026</div>
 
   <p>Regulars ("we", "us", "our") is an app for small, local businesses in Australia, such as cafés. Customers tap their phone on a Regulars Portal to check in, earn rewards, and, at cafés that offer it, order and pay for their usual in one tap. This policy explains what information we collect, why, and how it's handled, whether you use Regulars as a customer or as a business owner.</p>
+  <p><strong>The short version:</strong> we collect what we need to run your stamps, rewards and orders, and no more. We don't sell your information, we don't run advertising trackers, and we don't use AI to make decisions about you. Some things, like adding up your stamps, happen automatically by fixed rules; <a href="#automated">we explain those below</a>.</p>
   <p>We've tried to write this in plain language rather than dense legal text. If anything's unclear, email us at <a href="mailto:Info@regularsapp.com.au">Info@regularsapp.com.au</a>.</p>
 
   <h2>Information we collect</h2>
   <p><strong>If you're a customer:</strong></p>
   <ul>
-    <li>Your name and birthdate (collected at signup — birthdate is used to send birthday rewards from businesses you've visited, nothing else)</li>
+    <li>Your name, and your birthday as a day and month (we never ask for the year). Your birthday is used only to send birthday rewards from businesses you've visited. Accounts created before December 2026 were asked for a full date; we have removed the year from those.</li>
     <li>Your phone number, if you sign up or log in with phone verification</li>
     <li>Your email address, if you sign up or log in with email and password</li>
     <li>Your check-in history — which business you tapped in at, and when</li>
@@ -70,6 +77,7 @@
     <li>A device token, only if you turn on push notifications in the app (they are off by default, and you can turn them off in your Profile at any time)</li>
     <li>Crash reports and basic technical information about your device and the app version, linked to an anonymous account ID, so we can find and fix problems</li>
     <li>A profile picture, if you choose one. Customers pick an icon and a colour from a set we provide, and never upload photos. It is shown on your own account and is not shown to other customers.</li>
+    <li>If you use ordering at a café that offers it: the usual you save, the orders you place (what you ordered, the café, the time and the total, including any Regulars ordering fee) and whether each was paid, collected or refunded. Payment is made with Apple Pay or Google Pay through Square, which takes the payment for the café. We never see or store your card details.</li>
   </ul>
   <p><strong>If you're a business owner:</strong></p>
   <ul>
@@ -88,8 +96,8 @@
 
   <h2>How we use this information</h2>
   <ul>
-    <li>To run the core product: logging your visits, calculating loyalty progress, and granting rewards and badges automatically</li>
-    <li>To take your order and payment and send the order to the café, so they can make it and print a docket with your name</li>
+    <li>To run the core product: logging your visits, calculating loyalty progress, and granting rewards and badges automatically (see <a href="#automated">Automated decisions</a>)</li>
+    <li>If you use ordering: to take your order and payment, send the order to the café so they can make it and print a docket with your name, and show you your order history</li>
     <li>To send transactional emails — signup confirmations, welcome emails, and updates about your account</li>
     <li>To send in-app notifications about your orders, rewards you've earned, or promotions from businesses you've checked into before</li>
     <li>To process payments to Regulars, via Stripe, and to collect our fee on app orders, via Square</li>
@@ -98,6 +106,21 @@
     <li>To contact you if you reach out to our support email</li>
   </ul>
 
+  <h2 id="automated">Automated decisions and AI</h2>
+  <p><strong>We don't use artificial intelligence (AI) or machine learning to make decisions about you or to analyse your personal information.</strong> No AI system, chatbot or generative AI tool is given your information, and we don't build profiles of you to predict your behaviour.</p>
+  <p>Regulars does use computer programs that apply fixed rules automatically, with no person checking each one. Australian privacy law asks us to say what those are. None of them decides anything about your credit, employment, housing, health or access to an essential service. These are the ones that use personal information:</p>
+  <table>
+    <tr><th>What happens automatically</th><th>Information it uses</th></tr>
+    <tr><td>Adding up your stamps, deciding when you've earned a reward or badge, and setting when a reward expires</td><td>Your check-ins (business, time and stamps), the reward program you're on, and the business's own rules, including any "fast-track" offer it is running</td></tr>
+    <tr><td>Sending a birthday reward</td><td>Your birthday (day and month) and whether you've visited that business</td></tr>
+    <tr><td>Checking a reward claim is made at a Portal of the right business</td><td>The reward and the Portal you tapped</td></tr>
+    <tr><td>Pausing staff-PIN stamps after 5 wrong tries (for 15 minutes, at that business only)</td><td>The number of wrong PIN attempts on your account at that business</td></tr>
+    <tr><td>Choosing who receives a business's offer or "we miss you" message</td><td>Whether you've checked in at that business, when you last visited, and when you were last sent one</td></tr>
+    <tr><td>Working out an order's total, including any Regulars ordering fee</td><td>The items you choose and the café's prices</td></tr>
+    <tr><td>For business owners: estimating how many Square sales came from Regulars members</td><td>Check-in times at that business and its Square sales (shown only to that owner, and labelled as an estimate)</td></tr>
+  </table>
+  <p>If you think one of these got something wrong (a missing stamp, a reward that should have appeared), email us at <a href="mailto:Info@regularsapp.com.au">Info@regularsapp.com.au</a>. A person will look at it and fix it if it's wrong. If we ever start using AI with your personal information, we'll update this policy before we do.</p>
+
   <h2>Who can see your information</h2>
   <ul>
     <li><strong>Customers</strong> can only ever see their own check-in history, rewards, orders and loyalty progress — never another customer's.</li>
@@ -105,6 +128,7 @@
     <li><strong>When you order,</strong> the café's Square account receives your order and payment with your first name and last initial (for example "Sam T"), which is printed on the order docket so staff know whose order it is.</li>
     <li><strong>Business logos</strong> uploaded by a business owner are visible to customers in the app, next to that business's name. They are stored in a public location so the app can display them, so anyone with the image's web address could view it. Don't upload anything you wouldn't want shown publicly.</li>
     <li><strong>Square sales information</strong>, if a business owner connects Square, is shown only to the owner of that business. It is never shown to customers or to other businesses.</li>
+    <li><strong>Orders</strong> go to the café you ordered from, through its Square account, with your first name and last initial so it can hand over the right order. The café sees what you ordered and when, as it would at the counter. It doesn't see your card details or your activity at other businesses.</li>
     <li><strong>The people who run Regulars</strong> can see account and activity information, including names, contact details, visit history and orders, in an internal admin tool, so we can provide support and keep the service running.</li>
     <li>We never sell, rent, or share your personal information with third parties for their own marketing purposes.</li>
     <li>We use a small number of service providers to run Regulars — Supabase (our database and sign-in provider), Google Firebase (crash reporting and push notifications), Apple (Sign in with Apple and Apple Pay), Google (Continue with Google), Stripe (payments to Regulars), Square (ordering and payments at cafés that use it, and sales figures for business owners who connect it), Resend (email delivery), and the company that prints and ships custom stands (only the stand design and delivery details). These providers process data on our behalf, under their own privacy and security obligations, and may store or process it outside Australia, including in the United States. We take reasonable steps to make sure they handle it in line with the Australian Privacy Principles.</li>
@@ -115,15 +139,21 @@
     <li>You can view your own data at any time within the app.</li>
     <li>You can delete your account at any time from your Profile — this permanently removes your account and personal information from our systems, except the order records described below.</li>
     <li>You can turn push notifications on or off at any time in your Profile, and turn off the "Order my usual" prompt in Settings.</li>
+    <li>You can ask a person to review anything Regulars did automatically, such as a stamp or reward (see <a href="#automated">Automated decisions</a>).</li>
     <li>You can contact us at <a href="mailto:Info@regularsapp.com.au">Info@regularsapp.com.au</a> to ask what information we hold about you, correct it, or request its deletion outside the app.</li>
     <li>If you're not happy with how we've handled your information, please contact us first so we can try to fix it. You can also complain to the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</li>
   </ul>
 
   <h2>How long we keep your information</h2>
-  <p>We keep your information for as long as your account exists. If a business owner disconnects Square, we remove the Square sales data and access we hold for that business. When you delete your account, we remove your account and the personal information linked to it. We keep a record of each paid order (the café, what was ordered, the amount and the time) for as long as tax and financial record-keeping laws require, generally five years; once your account is deleted, that record is no longer linked to your account. We may also keep other limited records, such as billing records for payments to Regulars, for as long as the law requires.</p>
+  <p>We keep your information for as long as your account exists. If a business owner disconnects Square, we remove the Square sales data and access we hold for that business. When you delete your account, we remove your account and the personal information linked to it. We keep a record of each paid order (the café, what was ordered, the amount and the time) for as long as tax and financial record-keeping laws require, generally five years; once your account is deleted, that record is no longer linked to your account. We may also keep other limited records, such as billing records for payments to Regulars, for as long as the law requires. The café keeps its own records of orders it received, in its Square account.</p>
 
   <h2>Data security</h2>
   <p>Your information is stored with Supabase, our database provider, using industry-standard security practices including encryption in transit and strict access controls — a customer's loyalty and order data, for example, can only ever be read by that customer's own account or the business they visited, enforced at the database level, not just in the app itself. Square access details for a business are kept only on our servers and never sent to the app.</p>
+
+  <h2>Cookies and tracking</h2>
+  <p>The Regulars app doesn't use cookies or advertising trackers. It keeps a few small settings on your phone (such as "Keep me logged in" and Light or Dark appearance) and your sign-in session, so the app works.</p>
+  <p>These policy pages don't set cookies or use analytics. They load the Inter font from Google Fonts, which means your browser connects to Google's servers to fetch it (Google receives your device's IP address, as with any web request).</p>
+  <p>Because none of this is used to track you, there is nothing to opt in to, so you won't see a cookie banner here.</p>
 
   <h2>Children's privacy</h2>
   <p>Regulars is not directed at children, and we don't knowingly collect information from anyone under 13. If you believe a child has given us their information, contact us and we will delete it.</p>
@@ -133,6 +163,12 @@
 
   <h2>Contact us</h2>
   <p>Regulars is based in Australia. For any privacy questions, requests, or concerns, email us at <a href="mailto:Info@regularsapp.com.au">Info@regularsapp.com.au</a>.</p>
+
+  <footer>
+    <a href="../terms/">Terms of Service</a>
+    <a href="../refunds/">Refund Policy</a>
+    <a href="mailto:Info@regularsapp.com.au">Contact</a>
+  </footer>
 
 </div>
 </body>
